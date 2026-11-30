@@ -86,7 +86,18 @@ with st.container(border=True):
             for item in data:
                 if isinstance(item, dict) and item.get("id_manhwa") not in existing_ids:
                     item["id_user"] = st.session_state["id_user"]
-                    supabase.table("bookmark_user").insert(item).execute()
+                    try:
+                        supabase.table("bookmark_user").insert(item).execute()
+                    except:
+                        supabase.table("bookmark_user").insert({
+                        "id_user": item["id_user"],
+                        "judul_manhwa": item["judul_manhwa"],
+                        "jumlah_chapter": item["jumlah_chapter"],  
+                        "genre": item["genre"],
+                        "chapter_terakhir": item["chapter_terakhir"],
+                        "status": item["status"],
+                        "waktu_ditambahkan": item["waktu_ditambahkan"],
+                        "cover": item["cover"]}).execute()
             st.success("Data berhasil diimpor!")
     else:
         st.caption("Belum ada file yang diunggah")
