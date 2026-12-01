@@ -8,7 +8,7 @@ def rekomendasi(data):
         
     interaction = client.interactions.create(
         model="gemini-3.6-flash",
-        input=f"Berdasarkan variabel {data} berikan rekomendasi 5 manhwa yang serupa yang tersedia di website https://anilist.co/. Format : Rekomendasi untuk Anda : 1. Judul saja tanpa penjelasan"
+        input=f"Berdasarkan variabel {data} berikan rekomendasi 5 manhwa yang genrenya mirip dan pastikan manhwa tersebut tersedia di website https://anilist.co/search/anime?country%20of%20origin=KR&source%20material=MANGA dan cek ketersediaan contohnya The Beginning After The End tidak ada dalam website. Format : Rekomendasi untuk Anda : 1. Judul saja tanpa penjelasan"
     )
     
     if interaction:
