@@ -181,5 +181,5 @@ if data_halaman != []:
     if st.button("Rekomendasikan 5 Manhwa", type="primary", width="stretch"):
         st.session_state["rekomendasi"] = rekomendasi(data_halaman)
         
-        with st.container(border=True):
-            st.write(st.session_state["rekomendasi"])
+    with st.container(border=True):
+        st.write(st.session_state["rekomendasi"])

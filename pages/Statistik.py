@@ -1,6 +1,5 @@
 import streamlit as st
 from db import supabase
-import pandas as pd
 import matplotlib.pyplot as plt
 
 manhwa = supabase.table("bookmark_user").select("*").eq("id_user", st.session_state["id_user"]).execute()
