@@ -24,7 +24,7 @@ status = st.selectbox("Status",options=opsi, index=opsi.index(data["status"]), w
 
 chapter = None
 if status == "Sedang Dibaca":
-    chapter = st.number_input(label="Chapter terakhir dibaca", min_value=1)
+    chapter = st.number_input(label="Chapter terakhir dibaca", min_value= data["chapter_terakhir"] or 1)
 
 x1,x2 = st.columns(2)
 with x1:
