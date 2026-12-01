@@ -80,11 +80,11 @@ with st.container(border=True):
             data = None
 
         if data is not None:
-            res = supabase.table("bookmark_user").select("id_manhwa").eq("id_user", st.session_state["id_user"]).execute()
-            existing_ids = [row["id_manhwa"] for row in res.data]
+            res = supabase.table("bookmark_user").select("judul_manhwa").eq("id_user", st.session_state["id_user"]).execute()
+            existing_title = {row["judul_manhwa"] for row in res.data}
     
             for item in data:
-                if isinstance(item, dict) and item.get("id_manhwa") not in existing_ids:
+                if isinstance(item, dict) and item.get("judul_manhwa") not in existing_title:
                     item["id_user"] = st.session_state["id_user"]
                     try:
                         supabase.table("bookmark_user").insert(item).execute()
@@ -98,6 +98,7 @@ with st.container(border=True):
                         "status": item["status"],
                         "waktu_ditambahkan": item["waktu_ditambahkan"],
                         "cover": item["cover"]}).execute()
+                    existing_title.add(item["judul_manhwa"])
             st.success("Data berhasil diimpor!")
     else:
         st.caption("Belum ada file yang diunggah")
