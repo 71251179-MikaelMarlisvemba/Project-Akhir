@@ -84,7 +84,7 @@ with st.container(border=True):
             existing_title = {row["judul_manhwa"] for row in res.data}
     
             for item in data:
-                if isinstance(item, dict) and item.get("judul_manhwa") not in existing_title:
+                if item.get("judul_manhwa") not in existing_title:
                     item["id_user"] = st.session_state["id_user"]
                     try:
                         supabase.table("bookmark_user").insert(item).execute()
