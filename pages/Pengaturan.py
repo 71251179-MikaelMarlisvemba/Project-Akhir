@@ -87,24 +87,25 @@ with st.container(border=True):
         if data is not None:
             res = supabase.table("bookmark_user").select("judul_manhwa").eq("id_user", st.session_state["id_user"]).execute()
             existing_title = {row["judul_manhwa"] for row in res.data}
-    
+            counter = 0
             for item in data:
                 if item.get("judul_manhwa") not in existing_title:
                     item["id_user"] = st.session_state["id_user"]
-                    try:
-                        supabase.table("bookmark_user").insert(item).execute()
-                    except:
-                        supabase.table("bookmark_user").insert({
-                        "id_user": item["id_user"],
-                        "judul_manhwa": item["judul_manhwa"],
-                        "jumlah_chapter": item["jumlah_chapter"],  
-                        "genre": item["genre"],
-                        "chapter_terakhir": item["chapter_terakhir"],
-                        "status": item["status"],
-                        "waktu_ditambahkan": item["waktu_ditambahkan"],
-                        "cover": item["cover"]}).execute()
+                    supabase.table("bookmark_user").insert({
+                    "id_user": item["id_user"],
+                    "judul_manhwa": item["judul_manhwa"],
+                    "jumlah_chapter": item["jumlah_chapter"],  
+                    "genre": item["genre"],
+                    "chapter_terakhir": item["chapter_terakhir"],
+                    "status": item["status"],
+                    "waktu_ditambahkan": item["waktu_ditambahkan"],
+                    "cover": item["cover"]}).execute()
                     existing_title.add(item["judul_manhwa"])
-            st.success("Data berhasil diimpor!")
+                    counter += 1
+            if counter > 0:
+                st.success(f"Data berhasil diimpor! ({counter} manhwa)")
+            else:
+                st.info("Tidak ada data baru, semua manhwa sudah ada di akun Anda.")
     else:
         st.caption("Belum ada file yang diunggah")
 
