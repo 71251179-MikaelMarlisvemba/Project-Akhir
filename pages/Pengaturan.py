@@ -19,10 +19,13 @@ if submit:
         st.error("Mohon untuk mengisi semua field 😊")
     elif password_lama != supabase.table("User").select("password").eq("username", username).execute().data[0]["password"]:
         st.error("Password lama tidak sesuai dengan data yang ada di database")
+    elif password_lama == password_baru:
+        st.error("Password baru tidak boleh sama dengan password lama")
     elif password_baru != konfirmasi_password_baru:
         st.error("Konfirmasi Password Baru tidak sesuai dengan Password Baru")
     elif len(password_baru) < 8:
         st.error("Password baru harus memiliki minimal 8 karakter!")
+
 
     elif not username:
         st.error("Username tidak ditemukan.")
