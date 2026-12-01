@@ -175,7 +175,7 @@ if st.session_state["riwayat_edit"] != []:
     st.dataframe(tampil)
     st.divider()
 
-if data_manhwa.data is not None:
+if data_manhwa.data != []:
     st.subheader("**Rekomendasi Manhwa**")
     st.caption("AI akan merekomendasikan 5 judul berdasarkan manhwa di bookmark Anda")
     if st.button("Rekomendasikan 5 Manhwa", type="primary", width="stretch"):
