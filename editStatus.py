@@ -1,5 +1,7 @@
 import streamlit as st
 from db import supabase
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 st.title("Edit Status")
 
@@ -40,8 +42,9 @@ with x1:
             temp["Chapter_sebelum"] = data["chapter_terakhir"] 
             temp["Sesudah_status"] = status
             temp["Chapter_sesudah"] = chapter
+            waktu_ditambahkan = datetime.now(ZoneInfo("Asia/Jakarta")).isoformat()
             st.session_state["riwayat_edit"].append(temp)
-            (supabase.table("bookmark_user").update({"status": status, "chapter_terakhir": chapter}).eq("id_manhwa",data["id_manhwa"]).execute())
+            (supabase.table("bookmark_user").update({"status": status, "chapter_terakhir": chapter, "waktu_ditambahkan": waktu_ditambahkan }).eq("id_manhwa",data["id_manhwa"]).execute())
             st.session_state["sukses"] = (f"Pergantian Status Manhwa {data["judul_manhwa"]} Berhasil!")
             st.session_state["edit"] = False
             st.rerun()
