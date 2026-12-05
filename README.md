@@ -2,25 +2,25 @@
 Aplikasi yang kami rancang ini berbasis web (Streamlit) untuk mengelola koleksi, progres baca, dan rekomendasi manhwa bagi para penggemarnya. Selain itu, proyek ini kami rancang untuk memenuhi project akhir mata kuliah kami yaitu Praktikum Algoritma dan Struktur Data.
 
 ## Fitur-fitur
-1. Autentikasi Pengguna
+1. ### Autentikasi Pengguna
     Memverifikasi pengguna lewat username dan password, serta keluar dari akun dan kembali ke halaman Login 
-2. Pengelolaan Bookmark 
+2. ### Pengelolaan Bookmark 
     Menambahkan manhwa ke daftar bookmark dan menyimpannya ke database Supabase, serta menghapus manhwa dari koleksi lewat tombol Hapus di Beranda 
-3. Pembaruan Status Baca 
+3. ### Pembaruan Status Baca 
     Mengedit status manhwa yang sudah di-bookmark (selesai dibaca, belum dibaca, sedang dibaca) dan mencatat chapter terakhir dibaca untuk status sedang dibaca
-4. Penyaringan dan Pengurutan Koleksi 
+4. ### Penyaringan dan Pengurutan Koleksi 
     Memfilter bookmark berdasarkan status, dan mengurutkannya berdasarkan pilihan A-Z, Z-A, terbaru ditambahkan, atau terlama ditambahkan
-5. Pencarian Manhwa 
+5. ### Pencarian Manhwa 
    Mencari manhwa berdasarkan nama atau kategori dari data eksternal untuk ditambahkan ke bookmark, dengan hasil per halaman 
-6. Pencadangan Data (Export & Import) 
+6. ### Pencadangan Data (Export & Import) 
     Mengekspor koleksi bookmark ke format Excel atau JSON, dan mengembalikan koleksi dari file backup JSON
-7. Statistik Bacaan
+7. ### Statistik Bacaan
     Menampilkan total bookmark, total selesai dibaca, dan kategori favorit, serta grafik jumlah per status dan proporsi genre 
-8. Manajemen Akun (Buat Akun & Ganti Password) 
+8. ### Manajemen Akun (Buat Akun & Ganti Password) 
    Membuat akun baru dengan konfirmasi password, dan mengganti password dengan memasukkan password lama dan konfirmasi password baru agar tidak salah ketik 
-9. Rekomendasi AI 
+9. ### Rekomendasi AI 
    Memberikan 5 rekomendasi manhwa lain dari AI berdasarkan daftar bookmark 
-10. Riwayat Edit 
+10. ### Riwayat Edit 
     Mencatat hingga lima perubahan status atau chapter terakhir pada manhwa di Beranda, ditampilkan dari yang terbaru 
 
 ## Teknologi yang digunakan 💻
