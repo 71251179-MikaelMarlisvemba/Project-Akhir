@@ -34,6 +34,7 @@ Aplikasi yang kami rancang ini berbasis web (Streamlit) untuk mengelola koleksi,
 ```
 
 ## Struktur Proyek
+```text
 Project-Akhir/
 ├── pages/
 │   ├── Beranda.py        # Halaman koleksi, filter, sorting, & rekomendasi AI
@@ -49,6 +50,7 @@ Project-Akhir/
 ├── editStatus.py         # Halaman ubah status & progres chapter manhwa
 ├── pyproject.toml        # Konfigurasi proyek & daftar dependensi
 └── README.md             # Dokumentasi proyek
+```
 
 ## Cara Menjalankan Proyek
 ### 1. Clone Repository
