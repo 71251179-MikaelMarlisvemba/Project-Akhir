@@ -71,10 +71,7 @@ GEMINI_API_KEY = "your-gemini-api-key"
 ```
 ### Jalankan Aplikasi
 ```bash
-[supabase]
-SUPABASE_URL = "https://your-project.supabase.co"
-SUPABASE_KEY = "your-supabase-anon-key"
-GEMINI_API_KEY = "your-gemini-api-key"
+uv run streamlit run app.py
 ```
 
 
