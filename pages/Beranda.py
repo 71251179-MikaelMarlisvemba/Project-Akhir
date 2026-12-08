@@ -178,8 +178,13 @@ if st.session_state["riwayat_edit"] != []:
 if data_manhwa.data != []:
     st.subheader("**Rekomendasi Manhwa**")
     st.caption("AI akan merekomendasikan 5 judul berdasarkan manhwa di bookmark Anda")
+    hasil = data_manhwa.data
+    p = {}
+    for i in range(len(hasil)):
+        p[hasil[i]["judul_manhwa"]] = hasil[i]["genre"]
+    
     if st.button("Rekomendasikan 5 Manhwa", type="primary", width="stretch"):
-        st.session_state["rekomendasi"] = rekomendasi(data_manhwa.data)
+        st.session_state["rekomendasi"] = rekomendasi(p)
         
     if st.session_state["rekomendasi"]:
         with st.container(border=True):
