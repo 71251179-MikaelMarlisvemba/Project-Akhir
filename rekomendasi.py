@@ -13,8 +13,9 @@ def rekomendasi(data):
 
     {data}
 
-    Berikan tepat 5 rekomendasi judul manhwa yang cocok dengan genre terbanyak di daftar dan tema data di atas.
-    Contoh output :
+    Berikan tepat 5 rekomendasi judul manhwa yang cocok dengan genre yang paling sering muncul di daftar dan tema data di atas.
+    output :
+    
         Rekomendasi untuk Anda :
         1. .....
         2. ....
