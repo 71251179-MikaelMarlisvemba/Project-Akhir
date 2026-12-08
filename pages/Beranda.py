@@ -104,7 +104,7 @@ if data_filter == [] and data_urut != []:
 
 total_manhwa_perhalaman = 3
 total_halaman = max(1, math.ceil(len(data_filter)/total_manhwa_perhalaman))
-st.session_state["beranda_now"] = min(st.session_state["beranda_now"], total_halaman) # antisipasi delete
+st.session_state["beranda_now"] = min(st.session_state["beranda_now"], total_halaman) 
 
 awal = (st.session_state["beranda_now"] - 1) * total_manhwa_perhalaman
 data_halaman = data_filter[awal : awal + total_manhwa_perhalaman]
