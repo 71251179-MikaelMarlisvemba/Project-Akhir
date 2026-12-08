@@ -104,7 +104,7 @@ if data_filter == [] and data_urut != []:
 
 total_manhwa_perhalaman = 3
 total_halaman = max(1, math.ceil(len(data_filter)/total_manhwa_perhalaman))
-st.session_state["beranda_now"] = min(st.session_state["beranda_now"], total_halaman) # antisipasi delete
+st.session_state["beranda_now"] = min(st.session_state["beranda_now"], total_halaman) 
 
 awal = (st.session_state["beranda_now"] - 1) * total_manhwa_perhalaman
 data_halaman = data_filter[awal : awal + total_manhwa_perhalaman]
@@ -130,9 +130,6 @@ for i, manhwa in enumerate(data_halaman):
                     supabase.table("bookmark_user").delete().eq("id_manhwa",manhwa["id_manhwa"]).execute()
                     st.rerun()
 
-isi_riwayat = st.session_state["riwayat_edit"]
-if data_manhwa.data == []:
-    isi_riwayat.clear()
 
 if data_halaman != []:
     x1,x2,x3 = st.columns(3)
@@ -146,6 +143,10 @@ if data_halaman != []:
         st.button("Selanjutnya", disabled=st.session_state["beranda_now"] >= total_halaman, on_click=ke_selanjutnya, width="stretch")
 
     st.divider()
+
+isi_riwayat = st.session_state["riwayat_edit"]
+if data_manhwa.data == []:
+    isi_riwayat.clear()
 
 if st.session_state["riwayat_edit"] != []:
     tampil = []

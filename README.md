@@ -55,7 +55,7 @@ Project-Akhir/
 ## Cara Menjalankan Proyek
 ### 1. Clone Repository
 ```bash
-git clone <url-repository-anda>
+git clone https://github.com/71251179-MikaelMarlisvemba/Project-Akhir.git
 cd Project-Akhir
 ```
 ### 2. Install Dependensi dengan uv

@@ -1,14 +1,41 @@
 from google import genai
 import streamlit as st
+from manhwa import cari_manhwa
 
 def rekomendasi(data):
     key = st.secrets["supabase"]["GEMINI_API_KEY"]
 
     client = genai.Client(api_key=key)
+    manhwa = cari_manhwa()
+    
+    excluded_titles = ", ".join(data.keys())
+
+    prompt = f"""
+        ## Tugas
+        Berikan TEPAT 5 rekomendasi manhwa baru yang sesuai dengan selera pengguna,
+        dengan memprioritaskan genre yang paling sering muncul di atas dan kemiripan
+        tema/gaya cerita dengan {data}.
+        
+        output tanpa penjelasan dan hanya judul English:
+            Rekomendasi untuk Anda:
+            
+            1. .....
+            2. .....
+
+        ## Aturan wajib
+        1. Setiap manhwa HARUS ada di AniList (type: MANGA, country of origin: South Korea).
+        2. Tulis judul PERSIS seperti yang tertulis di AniList (ejaan, huruf besar/kecil,
+        tanda baca). Gunakan judul romaji atau English sesuai yang tampil di AniList. Validasi dengan {manhwa}
+        3. JANGAN merekomendasikan judul yang sudah ada di {excluded_titles},
+        termasuk spin-off atau sekuel yang judulnya sudah ada di daftar.
+        4. Jangan mengarang judul. Jika kamu tidak yakin sebuah judul ada di AniList,
+        pilih judul lain yang kamu yakini.
+        5. Tidak boleh ada judul duplikat dalam 5 rekomendasi.
+    """
         
     interaction = client.interactions.create(
-        model="gemini-3.6-flash",
-        input=f"Berdasarkan variabel {data} berikan rekomendasi 5 manhwa yang genrenya mirip dan pastikan manhwa tersebut tersedia di website https://anilist.co/search/manga?country%20of%20origin=KR dan cek ketersediaan contohnya The Beginning After The End tidak ada dalam website. Format : Rekomendasi untuk Anda : 1. Judul saja tanpa penjelasan"
+        model="gemini-3.5-flash-lite",
+        input=prompt
     )
     
     if interaction:
