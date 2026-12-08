@@ -1,30 +1,36 @@
 from google import genai
 import streamlit as st
+from manhwa import cari_manhwa
 
 def rekomendasi(data):
     key = st.secrets["supabase"]["GEMINI_API_KEY"]
 
     client = genai.Client(api_key=key)
+    manhwa = cari_manhwa()
     
     excluded_titles = ", ".join(data.keys())
 
     prompt = f"""
-    Berdasarkan data manhwa dan genre berikut:
+        ## Tugas
+        Berikan TEPAT 5 rekomendasi manhwa baru yang sesuai dengan selera pengguna,
+        dengan memprioritaskan genre yang paling sering muncul di atas dan kemiripan
+        tema/gaya cerita dengan {data}.
+        
+        output tanpa penjelasan dan hanya judul English:
+            Rekomendasi untuk Anda:
+            
+            1. .....
+            2. .....
 
-    {data}
-
-    Berikan tepat 5 rekomendasi judul manhwa yang cocok dengan genre yang paling sering muncul di daftar dan tema data di atas.
-    output :
-    
-        Rekomendasi untuk Anda :
-        1. .....
-        2. ....
-
-    Syarat mutlak:
-    - Semua 5 judul harus manhwa asli Korea Selatan (bukan manga Jepang atau manhua Tiongkok, dan bukan judul non-KR seperti The Beginning After the End) https://anilist.co/search/manga?country%20of%20origin=KR.
-    - Semua 5 judul harus ada di katalog AniList untuk asal negara Korea Selatan (KR) dan judulnya harus sama dengan judul English di Anilist bukan Synonim.
-    - Dilarang menyertakan judul dari daftar ini: {excluded_titles} dan jika judul mirip.
-    - Output HANYA berupa 5 baris judul saja (boleh bernomor 1-5), tanpa teks pembuka, tanpa penjelasan, tanpa tanda kutip, dan tanpa penutup.
+        ## Aturan wajib
+        1. Setiap manhwa HARUS ada di AniList (type: MANGA, country of origin: South Korea).
+        2. Tulis judul PERSIS seperti yang tertulis di AniList (ejaan, huruf besar/kecil,
+        tanda baca). Gunakan judul romaji atau English sesuai yang tampil di AniList. Validasi dengan {manhwa}
+        3. JANGAN merekomendasikan judul yang sudah ada di {excluded_titles},
+        termasuk spin-off atau sekuel yang judulnya sudah ada di daftar.
+        4. Jangan mengarang judul. Jika kamu tidak yakin sebuah judul ada di AniList,
+        pilih judul lain yang kamu yakini.
+        5. Tidak boleh ada judul duplikat dalam 5 rekomendasi.
     """
         
     interaction = client.interactions.create(
