@@ -28,7 +28,7 @@ def rekomendasi(data):
         tanda baca). Gunakan judul romaji atau English sesuai yang tampil di AniList. Validasi judul harus ada di {manhwa}
         3. JANGAN merekomendasikan judul yang sudah ada di {excluded_titles},
         termasuk spin-off atau sekuel yang judulnya sudah ada di daftar.
-        4. Jangan mengarang judul. Jika kamu tidak yakin sebuah judul ada di AniList,
+        4. Jangan mengarang judul. Jika kamu tidak yakin sebuah judul ada di AniList misal The Beginning After The End tidak ada karena bukan Origin South Korea,
         pilih judul lain yang kamu yakini.
         5. Tidak boleh ada judul duplikat dalam 5 rekomendasi.
     """
