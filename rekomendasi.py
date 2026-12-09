@@ -25,7 +25,7 @@ def rekomendasi(data):
         ## Aturan wajib
         1. Setiap manhwa HARUS ada di AniList (type: MANGA, country of origin: South Korea).
         2. Tulis judul PERSIS seperti yang tertulis di AniList (ejaan, huruf besar/kecil,
-        tanda baca). Gunakan judul romaji atau English sesuai yang tampil di AniList. Validasi dengan {manhwa}
+        tanda baca). Gunakan judul romaji atau English sesuai yang tampil di AniList. Validasi judul harus ada di {manhwa}
         3. JANGAN merekomendasikan judul yang sudah ada di {excluded_titles},
         termasuk spin-off atau sekuel yang judulnya sudah ada di daftar.
         4. Jangan mengarang judul. Jika kamu tidak yakin sebuah judul ada di AniList,
